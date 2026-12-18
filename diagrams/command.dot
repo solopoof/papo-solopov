@@ -1,0 +1,16 @@
+digraph G {
+ graph [rankdir=TB, bgcolor=white, nodesep=.7, ranksep=.7, pad=.2];
+ node [shape=box, style="rounded,filled", fillcolor=white, color="#444444", fontname="Liberation Sans", fontsize=16, margin="0.25,0.18"];
+ edge [color="#555555",fontname="Liberation Sans", fontsize=12,arrowsize=.8];
+ reg [label="CommandRegistry\nresolve(input: String)",fillcolor="#EFEFEF"];
+ iface [label="«interface» GameCommand\nexecute(GameSession): MoveResult"];
+ move [label="MoveCommand\nexecute(GameSession): MoveResult"];
+ quit [label="QuitCommand\nexecute(GameSession): MoveResult"];
+ session [label="GameSession\nправила движения",fillcolor="#EFEFEF"];
+ reg->iface [label="возвращает"];
+ move->iface [label="реализует",style=dashed,arrowhead=empty];
+ quit->iface [label="реализует",style=dashed,arrowhead=empty];
+ move->session [label="делегирует"];
+ quit->session [label="делегирует"];
+ {rank=same;move;quit}
+}
