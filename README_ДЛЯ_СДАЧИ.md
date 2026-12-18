@@ -4,4 +4,3 @@
 Готовый JAR: `java -jar dist/maze-generator.jar` из корня архива.
 В каталоге maze-generator: `mvn clean test`, `mvn clean package`.
 Docker: `docker build --target build -t maze-tests .`, `docker run --rm maze-tests mvn -B test`, `docker build -t maze-generator .`, `docker run --rm -it maze-generator`.
-Результаты Maven и Docker внесены в ПР5 на основании подтверждения автора проекта. Повторная независимая проверка не проводилась.
